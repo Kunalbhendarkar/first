@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HireOS — India's AI Hiring Operating System</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --black:#0a0a0a;
+      --white:#fff;
+      --gray:#666;
+      --accent:#2d9e6e;
+    }
+
+    body {
+      font-family:'Inter',sans-serif;
+      background:#fff;
+      color:#000;
+    }
+
+    nav {
+      display:flex;
+      justify-content:space-between;
+      padding:1rem 2rem;
+      border-bottom:1px solid #eee;
+      position:sticky;
+      top:0;
+      background:#fff;
+    }
+
+    .logo {
+      font-weight:800;
+      font-family:'Syne',sans-serif;
+    }
+
+    .logo span { color:var(--accent); }
+
+    .btn {
+      padding:8px 16px;
+      border:none;
+      cursor:pointer;
+      border-radius:6px;
+    }
+
+    .btn-dark {
+      background:#000;
+      color:#fff;
+    }
+
+    .btn-ghost {
+      background:transparent;
+      border:1px solid #ccc;
+    }
+
+    .hero {
+      text-align:center;
+      padding:5rem 1rem;
+    }
+
+    h1 {
+      font-family:'Syne',sans-serif;
+      font-size:48px;
+      font-weight:800;
+      line-height:1.2; /* 🔥 EDIT THIS FOR LINE HEIGHT */
+    }
+
+    .green { color:var(--accent); }
+
+    .hero-desc {
+      margin-top:1rem;
+      color:var(--gray);
+    }
+
+    .hero-actions {
+      margin-top:2rem;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+    }
+
+    .cta {
+      text-align:center;
+      padding:4rem 1rem;
+      background:#000;
+      color:#fff;
+    }
+
+    .cta input {
+      padding:10px;
+      margin-right:10px;
+    }
+
+    footer {
+      text-align:center;
+      padding:1rem;
+      border-top:1px solid #eee;
+    }
+
+    /* MODAL */
+    .overlay {
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.6);
+      display:none;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .overlay.show { display:flex; }
+
+    .modal {
+      background:#fff;
+      padding:2rem;
+      border-radius:10px;
+      width:300px;
+      text-align:center;
+    }
+
+    .modal input {
+      width:100%;
+      padding:10px;
+      margin:5px 0;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Hire<span>OS</span></div>
+  <div>
+    <button class="btn btn-ghost" onclick="openModal()">Login</button>
+    <button class="btn btn-dark" onclick="openModal()">Join</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>
+    Hire smarter.<br>
+    <span class="green">Not harder.</span>
+  </h1>
+
+  <p class="hero-desc">
+    AI-powered hiring from screening to selection.
+  </p>
+
+  <div class="hero-actions">
+    <button class="btn btn-dark" onclick="openModal()">Start Hiring</button>
+    <button class="btn btn-ghost">Find Jobs</button>
+  </div>
+</div>
+
+<div class="cta">
+  <h2>Join waitlist</h2>
+  <input type="email" id="email" placeholder="your@email.com">
+  <button class="btn btn-dark" onclick="submitEmail()">Join</button>
+  <p id="msg"></p>
+</div>
+
+<footer>
+  © 2025 HireOS
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3>Join HireOS</h3>
+    <input type="text" id="name" placeholder="Your name">
+    <input type="email" id="mail" placeholder="Your email">
+    <button class="btn btn-dark" onclick="submitForm()">Submit</button>
+  </div>
+</div>
+
+<script>
+  function openModal() {
+    document.getElementById("overlay").classList.add("show");
+  }
+
+  document.getElementById("overlay").addEventListener("click", function(e){
+    if(e.target === this){
+      this.classList.remove("show");
+    }
+  });
+
+  function submitForm(){
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("mail").value;
+
+    if(!name || !email){
+      alert("Fill all fields");
+      return;
+    }
+
+    alert("You're on the list!");
+    document.getElementById("overlay").classList.remove("show");
+  }
+
+  function submitEmail(){
+    let email = document.getElementById("email").value;
+
+    if(!email){
+      alert("Enter email");
+      return;
+    }
+
+    document.getElementById("msg").innerText = "You're on the list!";
+  }
+</script>
+
+</body>
+</html>
